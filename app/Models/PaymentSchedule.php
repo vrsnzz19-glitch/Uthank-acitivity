@@ -8,6 +8,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PaymentSchedule extends Model
 {
+    protected function casts(): array
+    {
+        return [
+            'date' => 'date',
+        ];
+    }
+
     public function loan(): BelongsTo
     {
         return $this->belongsTo(Loan::class);
