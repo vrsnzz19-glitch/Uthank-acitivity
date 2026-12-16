@@ -11,7 +11,7 @@ class DebtorController extends Controller
     public function index(): View
     {
         $debtors = Debtor::query()
-            ->select(['id', 'fname', 'lname', 'barangay', 'town', 'province', 'cell_no', 'credit_limit'])
+            ->select(['id', 'fname', 'lname', 'address', 'cellno', 'credit_limit'])
             ->orderBy('lname')
             ->orderBy('fname')
             ->orderBy('id')

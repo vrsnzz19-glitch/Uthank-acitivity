@@ -36,8 +36,8 @@
                                     </div>
                                 </th>
                                 <td class="px-5 py-4 font-medium text-neutral-900">{{ $debtor->fname }} {{ $debtor->lname }}</td>
-                                <td class="px-5 py-4 text-neutral-600">{{ $debtor->barangay }}, {{ $debtor->town }}, {{ $debtor->province }}</td>
-                                <td class="px-5 py-4 text-neutral-600">{{ $debtor->cell_no }}</td>
+                                <td class="px-5 py-4 text-neutral-600">{{ $debtor->address }}</td>
+                                <td class="px-5 py-4 text-neutral-600">{{ $debtor->cellno }}</td>
                                 <td class="px-5 py-4 text-right font-medium tabular-nums text-neutral-950">₱{{ number_format($debtor->credit_limit, 2) }}</td>
                             </tr>
                         @empty
