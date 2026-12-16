@@ -21,11 +21,11 @@
             <dl class="grid grid-cols-1 divide-y divide-neutral-100 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
                 <div class="px-5 py-4 sm:px-6">
                     <dt class="text-sm text-neutral-500">Address</dt>
-                    <dd class="mt-1 font-medium leading-6 text-neutral-900">{{ $debtor->barangay }}, {{ $debtor->town }}, {{ $debtor->province }}</dd>
+                    <dd class="mt-1 font-medium leading-6 text-neutral-900">{{ $debtor->address }}</dd>
                 </div>
                 <div class="px-5 py-4 sm:px-6">
                     <dt class="text-sm text-neutral-500">Phone</dt>
-                    <dd class="mt-1 font-medium text-neutral-900">{{ $debtor->cell_no }}</dd>
+                    <dd class="mt-1 font-medium text-neutral-900">{{ $debtor->cellno }}</dd>
                 </div>
                 <div class="px-5 py-4 sm:px-6">
                     <dt class="text-sm text-neutral-500">Email</dt>

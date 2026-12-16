@@ -2,14 +2,41 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Payment;
 use App\Models\PaymentSchedule;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 class ReportsController extends Controller
 {
+    /**
+     * Daily Collection Report: payments received on a single selected date.
+     */
+    public function dailyCollection(Request $request): View
+    {
+        $date = $request->query('date');
+
+        if (! is_string($date) || ! preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+            $date = Carbon::now()->toDateString();
+        }
+
+        $payments = Payment::query()
+            ->with([
+                'paidPaymentSchedules.paymentSchedule.loan.debtor',
+            ])
+            ->whereDate('payment_date', $date)
+            ->orderBy('payment_date')
+            ->get();
+
+        return view('reports.daily-collection', [
+            'date' => $date,
+            'payments' => $payments,
+        ]);
+    }
+
     public function overdue(Request $request): View
     {
         $today = \Carbon\Carbon::now()->toDateString();
