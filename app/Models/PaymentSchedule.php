@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PaymentSchedule extends Model
 {
+    protected $table = 'payment_scheds';
+
     protected function casts(): array
     {
         return [
@@ -22,6 +24,6 @@ class PaymentSchedule extends Model
 
     public function paidPaymentSchedules(): HasMany
     {
-        return $this->hasMany(PaidPaymentSchedule::class);
+        return $this->hasMany(PaidPaymentSchedule::class, 'payment_sched_id');
     }
 }

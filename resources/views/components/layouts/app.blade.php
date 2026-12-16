@@ -28,6 +28,11 @@
                         class="rounded-lg px-4 py-2.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-100 hover:text-black aria-[current=page]:bg-neutral-950 aria-[current=page]:text-white">
                         Debtors
                     </a>
+                    <a href="{{ route('reports.daily-collection') }}"
+                        @if (request()->routeIs('reports.daily-collection')) aria-current="page" @endif
+                        class="rounded-lg px-4 py-2.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-100 hover:text-black aria-[current=page]:bg-neutral-950 aria-[current=page]:text-white">
+                        Daily Collection
+                    </a>
                 </nav>
             </div>
         </header>
